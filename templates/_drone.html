@@ -1,0 +1,13 @@
+{# Inline SVG quadcopter; CSS in style.css animates the rotors and body. #}
+<svg class="drone" viewBox="0 0 220 120" role="img" aria-label="Animated quadcopter">
+  <g class="drone-body">
+    <line x1="40" y1="50" x2="180" y2="50" stroke="#9fb3c8" stroke-width="5" stroke-linecap="round"/>
+    <rect x="88" y="38" width="44" height="26" rx="8" fill="#2a9d8f"/>
+    <circle cx="110" cy="51" r="5" fill="#0b1b2b"/>
+    <rect x="98" y="66" width="24" height="8" rx="3" fill="#e9c46a"/>
+    <g class="rotor r1"><ellipse cx="40" cy="42" rx="26" ry="4" fill="#e6edf3" opacity=".85"/></g>
+    <g class="rotor r2"><ellipse cx="180" cy="42" rx="26" ry="4" fill="#e6edf3" opacity=".85"/></g>
+    <line x1="40" y1="42" x2="40" y2="50" stroke="#9fb3c8" stroke-width="4"/>
+    <line x1="180" y1="42" x2="180" y2="50" stroke="#9fb3c8" stroke-width="4"/>
+  </g>
+</svg>

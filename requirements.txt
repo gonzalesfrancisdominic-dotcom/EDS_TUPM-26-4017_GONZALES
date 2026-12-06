@@ -1,0 +1,12 @@
+# Verified in the development environment (pipeline + templates):
+Flask==3.1.3
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2
+# Not installable in the development sandbox - install, run the app, then
+# replace these ranges with exact versions using `pip freeze`:
+Flask-Login>=0.6.3
+Flask-WTF>=1.2.1
+Flask-SQLAlchemy>=3.1.1
+email-validator>=2.1
+# Optional: pytest>=8 to run tests/

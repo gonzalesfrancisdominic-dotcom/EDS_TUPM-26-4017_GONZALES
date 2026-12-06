@@ -1,0 +1,14 @@
+# secrets and private data
+.env
+instance/
+*.db
+*.sqlite3
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# generated results (regenerate with "Run analysis"); remove these lines to commit approved outputs
+# outputs/static/*.png
+# outputs/animations/*

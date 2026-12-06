@@ -1,0 +1,4 @@
+pair,n,pearson_r,spearman_rho,note
+Programmed speed vs flight-mean power (flights),30,0.19250256615085423,0.10348040534300104,
+Payload vs flight-mean power (flights),30,0.8396949525377186,0.7894840920675568,
+Current vs voltage (samples),10612,-0.5348728305249155,-0.5292513477318392,

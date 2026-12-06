@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Methodology - {{ project.topic_id }}{% endblock %}
+{% block content %}
+<section class="card prose">
+<h1>About and methodology</h1>
+<h2>Dataset source</h2>
+<p>Rodrigues, T. A. et al., "In-flight positional and energy use data set of a DJI Matrice 100
+quadcopter for small package delivery," <em>Scientific Data</em> 8, 155 (2021). Data repository DOI
+10.1184/R1/12683453 (article CC BY 4.0; metadata CC0). 209 measured flights; battery voltage (V)
+and current (A) are recorded at about 5 Hz for payloads of 0, 250 and 500 g, altitudes of 25-100 m
+and cruise speeds of 4-12 m/s.</p>
+<h2>Research question</h2>
+<p>How do battery electrical power, energy per distance and voltage sag differ between payload
+groups and cruise speeds in measured flights?</p>
+<h2>Unique filter</h2>
+<ol>
+<li><strong>F1</strong> programmed altitude = {{ '%g'|format(cfg.altitude_m) }} m</li>
+<li><strong>F2</strong> payload in {{ cfg.payload_groups_g|map('int')|join(' g, ') }} g (the two comparison groups)</li>
+<li><strong>F3</strong> cruise phase: ground speed &ge; {{ cfg.cruise_fraction }} &times; programmed speed</li>
+</ol>
+<h2>Processing steps</h2>
+<ol>
+<li><strong>Load</strong> flight CSVs and verify required columns.</li>
+<li><strong>Standardize</strong> numeric fields, elapsed time per flight, ground speed and power P = V &times; I.</li>
+<li><strong>Filter</strong> with F1-F3 (each condition's row count is logged).</li>
+<li><strong>Clean</strong> drop missing/duplicate/impossible rows; outliers are flagged, never silently removed.</li>
+<li><strong>Analyze</strong> NumPy statistics (sample variance and SD, ddof = 1), skewness, IQR outliers, Pearson and Spearman correlation, group comparison.</li>
+<li><strong>Visualize</strong> four static graphs and two animations from the same cleaned data.</li>
+<li><strong>Present</strong> results inside protected Flask views.</li>
+<li><strong>Export</strong> cleaned data, tables, plots and animations.</li>
+</ol>
+<h2>Equations</h2>
+<p>Power P = V&middot;I (W). Energy E = &int;P dt (trapezoid rule, converted to Wh; gaps &gt; 1 s are not integrated).
+Energy per distance = E / &int;v dt. Voltage sag = least-squares slope of V against time (V/min).
+Skewness g<sub>1</sub> = m<sub>3</sub>/m<sub>2</sub><sup>3/2</sup>. Outliers: outside Q1 &minus; 1.5&middot;IQR and Q3 + 1.5&middot;IQR.</p>
+<h2>Application features</h2>
+<p>Animated Sign Up / Sign In / Sign Out, password hashing, CSRF protection, protected routes,
+a Run Analysis action, in-app static graphs and playable animations.</p>
+<h2>Limitations</h2>
+<ul>
+<li>Power and energy are derived from measured V and I; they are estimates of battery output, not
+mechanical or aerodynamic power.</li>
+<li>Findings describe association in one aircraft, one site and one subset; they do not prove causation
+or predict other vehicles.</li>
+<li>A statistical outlier is not automatically a fault or a sensor failure.</li>
+<li>Payload groups are compared across all speeds in the subset.</li>
+</ul>
+<h2>Relationship to the research paper</h2>
+<p>The IEEE paper reports exactly the dataset subset, definitions, statistics and figures produced by this application.</p>
+</section>
+{% endblock %}

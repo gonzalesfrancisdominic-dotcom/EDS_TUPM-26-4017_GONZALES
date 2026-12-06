@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from '_field.html' import field %}
+{% block title %}Sign In - {{ project.topic_id }}{% endblock %}
+{% block body_class %}auth auth-login{% endblock %}
+{% block content %}
+<div class="auth-stage"><div class="sky-grid"></div><div class="clouds"></div>
+  <section class="auth-card card">
+    {% include '_drone.html' %}
+    <div class="gauge" aria-hidden="true"><span class="gauge-fill charging"></span></div>
+    <h1>Sign In</h1>
+    <p class="muted">Access the UAV battery research dashboard.</p>
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      {{ field(form.email, 'you@example.com') }}
+      {{ field(form.password, 'Your password') }}
+      {{ form.submit(class_='btn wide') }}
+    </form>
+    <p class="muted">No account yet? <a href="{{ url_for('register') }}">Sign Up</a></p>
+  </section>
+</div>
+{% endblock %}

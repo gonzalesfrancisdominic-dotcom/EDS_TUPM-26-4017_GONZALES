@@ -1,0 +1,30 @@
+<h3>Descriptive statistics and distribution</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>Variance</th><th>Skewness</th><th>Range</th><th>IQR</th><th>Outliers (IQR rule)</th></tr></thead>
+<tbody>
+{% for name, d in r.analysis.descriptive.items() %}
+<tr><td>{{ name }}</td><td>{{ d.n }}</td><td>{{ d.mean|fmt }}</td><td>{{ d.median|fmt }}</td><td>{{ d.std|fmt }}</td>
+<td>{{ d.variance|fmt }}</td><td>{{ d.skewness|fmt }}</td><td>{{ d.range|fmt }}</td><td>{{ d.iqr|fmt }}</td>
+<td>{{ d.outliers_low }} low / {{ d.outliers_high }} high</td></tr>
+{% endfor %}
+</tbody></table></div>
+<p class="note">Statistics are {{ r.analysis.statistics_basis }}. Variance is in squared units (V&sup2;, A&sup2;, W&sup2;); SD is in the variable's own unit. Skewness is the moment coefficient g<sub>1</sub>. Outlier fences are Q1 &minus; 1.5 IQR and Q3 + 1.5 IQR; flagged values are kept.</p>
+
+<h3>Correlation</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Pair</th><th>n</th><th>Pearson r</th><th>Spearman &rho;</th><th>Note</th></tr></thead><tbody>
+{% for c in r.analysis.correlation %}
+<tr><td>{{ c.pair }}</td><td>{{ c.n }}</td><td>{{ c.pearson_r|fmt }}</td><td>{{ c.spearman_rho|fmt }}</td><td>{{ c.note }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">Pearson measures linear association; Spearman measures monotonic association and is less sensitive to extreme values. Neither implies causation.</p>
+
+<h3>Group comparison (payload)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Group</th><th>Flights</th><th>Samples</th><th>Mean power (W)</th><th>Median power (W)</th><th>SD of flight-mean power (W)</th><th>Energy per km (Wh/km)</th><th>Voltage sag (V/min)</th></tr></thead><tbody>
+{% for name, g in r.analysis.groups.items() %}
+<tr><td>{{ name }}</td><td>{{ g.n_flights }}</td><td>{{ g.n_samples }}</td><td>{{ g.power_w.mean|fmt }}</td><td>{{ g.power_w.median|fmt }}</td>
+<td>{{ g.flight_mean_power_w.std|fmt }}</td><td>{{ g.energy_per_km_wh.mean|fmt }}</td><td>{{ g.v_slope_v_min_mean|fmt(3) }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% set c = r.analysis.comparison %}
+<p class="note">Difference in flight-mean power ({{ c.high_group }} &minus; {{ c.low_group }}): {{ c.mean_diff_w|fmt }} W ({{ c.percent_diff|fmt(1) }}%);
+Welch t = {{ c.welch_t|fmt }} (df {{ c.welch_df|fmt(1) }}); Cohen's d = {{ c.cohens_d|fmt }}. {{ c.note }}</p>

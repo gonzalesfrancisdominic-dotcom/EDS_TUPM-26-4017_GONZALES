@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero card">
+  {% include '_drone.html' %}
+  <h1>{{ project.title }}</h1>
+  <p class="badge">Topic ID {{ project.topic_id }} &middot; {{ project.pillar }}</p>
+  <h2>Engineering problem</h2>
+  <p>{{ project.problem }}</p>
+  <h2>Purpose of this application</h2>
+  <p>Sign in to run a reproducible Python pipeline on measured DJI Matrice 100 flight logs and
+     review statistics, three static graphs and two playable data animations on a protected
+     research dashboard.</p>
+  <p>
+    {% if current_user.is_authenticated %}
+      <a class="btn" href="{{ url_for('dashboard') }}">Open dashboard</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('login') }}">Sign In</a>
+      <a class="btn ghost" href="{{ url_for('register') }}">Sign Up</a>
+    {% endif %}
+  </p>
+</section>
+{% endblock %}

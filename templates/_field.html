@@ -1,0 +1,8 @@
+{# macro: render a WTForms field with its validation messages #}
+{% macro field(f, placeholder='') %}
+<div class="field">
+  {{ f.label }}
+  {{ f(placeholder=placeholder, class_='input' ~ (' invalid' if f.errors else ''), autocomplete='off') }}
+  {% for e in f.errors %}<small class="err">{{ e }}</small>{% endfor %}
+</div>
+{% endmacro %}

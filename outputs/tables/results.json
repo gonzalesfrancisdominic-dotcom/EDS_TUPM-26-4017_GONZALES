@@ -1,0 +1,584 @@
+{
+  "generated_utc": "2026-12-06 10:29:44",
+  "dataset": {
+    "name": "DJI Matrice 100 in-flight positional and energy use data set",
+    "doi": "10.1184/R1/12683453",
+    "citation": "Rodrigues et al., Sci. Data 8, 155 (2021)"
+  },
+  "filter": {
+    "altitude_m": 75.0,
+    "payload_groups_g": [
+      0.0,
+      500.0
+    ],
+    "cruise_fraction": 0.9,
+    "log": [
+      {
+        "condition": "Start (standardized data)",
+        "rows_after": 257896,
+        "flights_after": 209
+      },
+      {
+        "condition": "F1 altitude = 75 m",
+        "rows_after": 61805,
+        "flights_after": 47
+      },
+      {
+        "condition": "F2 payload in {0, 500} g",
+        "rows_after": 40933,
+        "flights_after": 31
+      },
+      {
+        "condition": "F3 cruise phase (ground speed >= 0.9 x programmed speed)",
+        "rows_after": 10612,
+        "flights_after": 30
+      }
+    ]
+  },
+  "load": {
+    "files_read": 209,
+    "files_skipped": [],
+    "rows_loaded": 257896,
+    "parameters_csv": "merged columns: speed, payload, altitude"
+  },
+  "standardize": {
+    "conversion_failures": {
+      "flight": 0,
+      "time": 0,
+      "battery_voltage": 0,
+      "battery_current": 0,
+      "speed": 0,
+      "payload": 0,
+      "altitude": 2185,
+      "velocity_x": 0,
+      "velocity_y": 0,
+      "velocity_z": 0,
+      "wind_speed": 0
+    },
+    "units": {
+      "time": "s",
+      "battery_voltage": "V",
+      "battery_current": "A",
+      "power_w": "W (derived = V x I)",
+      "payload": "g",
+      "altitude": "m",
+      "speed": "m/s",
+      "ground_speed_ms": "m/s"
+    }
+  },
+  "cleaning": {
+    "rows_in": 10612,
+    "missing_by_column": {
+      "battery_voltage": 0,
+      "battery_current": 0,
+      "elapsed_s": 0
+    },
+    "rows_dropped_missing": 0,
+    "duplicates_removed": 0,
+    "repeated_timestamps_kept": 0,
+    "invalid_values_removed": 0,
+    "rows_out": 10612,
+    "rows_excluded_total": 0
+  },
+  "final_rows": 10612,
+  "final_flights": 30,
+  "analysis": {
+    "ddof": 1,
+    "statistics_basis": "sample (ddof=1)",
+    "descriptive": {
+      "Battery voltage (V), samples": {
+        "n": 10612,
+        "mean": 22.22477283794117,
+        "median": 21.98350715637207,
+        "std": 0.9348130334627428,
+        "variance": 0.873875407531815,
+        "min": 20.443483352661133,
+        "max": 24.48385238647461,
+        "range": 4.040369033813477,
+        "q1": 21.51523971557617,
+        "q3": 22.961670398712158,
+        "iqr": 1.4464306831359899,
+        "skewness": 0.3511360822583263,
+        "outlier_low_fence": 19.345593690872185,
+        "outlier_high_fence": 25.131316423416145,
+        "outliers_low": 0,
+        "outliers_high": 0,
+        "outliers_total": 0
+      },
+      "Battery current (A), samples": {
+        "n": 10612,
+        "mean": 22.677566034408322,
+        "median": 22.288822174072266,
+        "std": 3.68658014442353,
+        "variance": 13.590873161257816,
+        "min": 9.398996353149414,
+        "max": 35.02756500244141,
+        "range": 25.628568649292,
+        "q1": 19.990758895874023,
+        "q3": 25.39796638488769,
+        "iqr": 5.407207489013668,
+        "skewness": 0.19298043631379688,
+        "outlier_low_fence": 11.879947662353521,
+        "outlier_high_fence": 33.508777618408196,
+        "outliers_low": 9,
+        "outliers_high": 13,
+        "outliers_total": 22
+      },
+      "Electrical power P=V*I (W), samples": {
+        "n": 10612,
+        "mean": 502.160614797547,
+        "median": 494.59451138014265,
+        "std": 72.83378591647269,
+        "variance": 5304.760370926575,
+        "min": 227.07571684627695,
+        "max": 784.4365141946477,
+        "range": 557.3607973483707,
+        "q1": 449.7643251608996,
+        "q3": 555.496045893291,
+        "iqr": 105.73172073239141,
+        "skewness": 0.21089255427583048,
+        "outlier_low_fence": 291.1667440623125,
+        "outlier_high_fence": 714.0936269918782,
+        "outliers_low": 13,
+        "outliers_high": 30,
+        "outliers_total": 43
+      },
+      "Flight-mean power (W), flights": {
+        "n": 30,
+        "mean": 506.51893669125667,
+        "median": 522.7606239767078,
+        "std": 46.85179323911504,
+        "variance": 2195.0905297207855,
+        "min": 429.0664400899294,
+        "max": 573.3081626998351,
+        "range": 144.24172260990565,
+        "q1": 457.6025358463649,
+        "q3": 544.9774826700159,
+        "iqr": 87.37494682365099,
+        "skewness": -0.27440035825652326,
+        "outlier_low_fence": 326.5401156108884,
+        "outlier_high_fence": 676.0399029054923,
+        "outliers_low": 0,
+        "outliers_high": 0,
+        "outliers_total": 0
+      },
+      "Energy per km (Wh/km), flights": {
+        "n": 30,
+        "mean": 20.627190470466683,
+        "median": 17.936934283900854,
+        "std": 8.48215916721201,
+        "variance": 71.94702413791876,
+        "min": 11.24068724709192,
+        "max": 38.75993535803064,
+        "range": 27.51924811093872,
+        "q1": 14.025955589044896,
+        "q3": 25.894721245694605,
+        "iqr": 11.868765656649709,
+        "skewness": 0.9489286704535377,
+        "outlier_low_fence": -3.7771928959296677,
+        "outlier_high_fence": 43.69786973066917,
+        "outliers_low": 0,
+        "outliers_high": 0,
+        "outliers_total": 0
+      }
+    },
+    "correlation": [
+      {
+        "pair": "Programmed speed vs flight-mean power (flights)",
+        "n": 30,
+        "pearson_r": 0.19250256615085423,
+        "spearman_rho": 0.10348040534300104,
+        "note": ""
+      },
+      {
+        "pair": "Payload vs flight-mean power (flights)",
+        "n": 30,
+        "pearson_r": 0.8396949525377186,
+        "spearman_rho": 0.7894840920675568,
+        "note": ""
+      },
+      {
+        "pair": "Current vs voltage (samples)",
+        "n": 10612,
+        "pearson_r": -0.5348728305249155,
+        "spearman_rho": -0.5292513477318392,
+        "note": ""
+      }
+    ],
+    "groups": {
+      "0 g": {
+        "payload_g": 0.0,
+        "n_flights": 15,
+        "n_samples": 5402,
+        "power_w": {
+          "n": 5402,
+          "mean": 457.9503246369122,
+          "median": 454.4194396645489,
+          "std": 56.04293724896615,
+          "variance": 3140.8108154915576,
+          "min": 235.86494299270086,
+          "max": 764.0877414271235,
+          "range": 528.2227984344227,
+          "q1": 428.4784706959553,
+          "q3": 480.77153859683676,
+          "iqr": 52.293067900881454,
+          "skewness": 0.9551200495291572,
+          "outlier_low_fence": 350.03886884463316,
+          "outlier_high_fence": 559.211140448159,
+          "outliers_low": 115,
+          "outliers_high": 278,
+          "outliers_total": 393
+        },
+        "flight_mean_power_w": {
+          "n": 15,
+          "mean": 467.83896636384986,
+          "median": 456.31293744647155,
+          "std": 33.672859187521354,
+          "variance": 1133.8614458626412,
+          "min": 429.0664400899294,
+          "max": 553.7438562712158,
+          "range": 124.67741618128639,
+          "q1": 447.9853185048621,
+          "q3": 468.5432622173121,
+          "iqr": 20.55794371244997,
+          "skewness": 1.3780653206928248,
+          "outlier_low_fence": 417.14840293618715,
+          "outlier_high_fence": 499.38017778598703,
+          "outliers_low": 0,
+          "outliers_high": 3,
+          "outliers_total": 3
+        },
+        "energy_per_km_wh": {
+          "n": 15,
+          "mean": 18.909420230476826,
+          "median": 16.13823060674299,
+          "std": 7.296982019760409,
+          "variance": 53.2459465967067,
+          "min": 11.24068724709192,
+          "max": 32.09353603686973,
+          "range": 20.85284878977781,
+          "q1": 13.38583260454562,
+          "q3": 20.801083009140818,
+          "iqr": 7.415250404595199,
+          "skewness": 0.9541430960677559,
+          "outlier_low_fence": 2.2629569976528217,
+          "outlier_high_fence": 31.923958616033616,
+          "outliers_low": 0,
+          "outliers_high": 1,
+          "outliers_total": 1
+        },
+        "mean_voltage_v": 22.473774847477642,
+        "v_slope_v_min_mean": -0.26559649063084945
+      },
+      "500 g": {
+        "payload_g": 500.0,
+        "n_flights": 15,
+        "n_samples": 5210,
+        "power_w": {
+          "n": 5210,
+          "mean": 548.0001517356948,
+          "median": 549.1630298767232,
+          "std": 58.48807670843119,
+          "variance": 3420.855117051331,
+          "min": 227.07571684627695,
+          "max": 784.4365141946477,
+          "range": 557.3607973483707,
+          "q1": 514.0696591852156,
+          "q3": 583.3018484647471,
+          "iqr": 69.23218927953144,
+          "skewness": -0.2677274284825416,
+          "outlier_low_fence": 410.2213752659185,
+          "outlier_high_fence": 687.1501323840442,
+          "outliers_low": 86,
+          "outliers_high": 48,
+          "outliers_total": 134
+        },
+        "flight_mean_power_w": {
+          "n": 15,
+          "mean": 545.1989070186636,
+          "median": 544.2864526828295,
+          "std": 14.390875045253946,
+          "variance": 207.09728456811277,
+          "min": 514.1375460167515,
+          "max": 573.3081626998351,
+          "range": 59.17061668308361,
+          "q1": 537.2404684592688,
+          "q3": 555.3977137358795,
+          "iqr": 18.15724527661075,
+          "skewness": -0.26511890787943654,
+          "outlier_low_fence": 510.0046005443526,
+          "outlier_high_fence": 582.6335816507956,
+          "outliers_low": 0,
+          "outliers_high": 0,
+          "outliers_total": 0
+        },
+        "energy_per_km_wh": {
+          "n": 15,
+          "mean": 22.344960710456526,
+          "median": 19.207576272750124,
+          "std": 9.458550212539773,
+          "variance": 89.46417212313618,
+          "min": 12.601557763815224,
+          "max": 38.75993535803064,
+          "range": 26.158377594215416,
+          "q1": 14.880333554676994,
+          "q3": 26.01655136361135,
+          "iqr": 11.136217808934354,
+          "skewness": 0.7762723228820567,
+          "outlier_low_fence": -1.8239931587245373,
+          "outlier_high_fence": 42.720878077012884,
+          "outliers_low": 0,
+          "outliers_high": 0,
+          "outliers_total": 0
+        },
+        "mean_voltage_v": 21.96659455473272,
+        "v_slope_v_min_mean": -0.32046683618464405
+      }
+    },
+    "comparison": {
+      "low_group": "0 g",
+      "high_group": "500 g",
+      "mean_diff_w": 77.35994065481373,
+      "percent_diff": 16.535591563924797,
+      "welch_t": 8.181897817801552,
+      "welch_df": 18.949037114835352,
+      "cohens_d": 2.987606665341469,
+      "note": "Flight-mean power compared across all programmed speeds in the subset; association within this sample, not a controlled causal estimate."
+    },
+    "findings": {
+      "distribution": "Cruise power has mean 502 W and median 495 W (skewness 0.21); IQR is 106 W and 43 of 10612 samples (0.4%) lie outside the 1.5xIQR fences. Outliers are flagged, not removed; they may reflect manoeuvres or gusts rather than sensor faults.",
+      "groups": "The 500 g payload flights drew 545 W on average versus 468 W for 0 g (+77 W, +16.5%). Group sizes: 15 and 15 flights.",
+      "correlation": "Programmed speed and flight-mean power show a very weak positive linear association (Pearson r = 0.19, Spearman rho = 0.10, n = 30 flights). This is an association between programmed settings and measured power, not proof of causation.",
+      "energy_per_km": "Mean energy per kilometre is lowest at 12 m/s (12.7 Wh/km) and highest at 4 m/s (35.1 Wh/km) in this subset. Group means: 0 g: 18.9 Wh/km, 500 g: 22.3 Wh/km. Energy values are derived estimates (integral of V x I)."
+    }
+  },
+  "figures": [
+    {
+      "file": "fig1_power_histogram.png",
+      "title": "Power distribution by payload",
+      "question": "How is battery power draw distributed during cruise, and does payload shift it?",
+      "finding_key": "distribution"
+    },
+    {
+      "file": "fig2_power_boxplot.png",
+      "title": "Flight-mean power by payload",
+      "question": "Do the payload groups differ in average power per flight?",
+      "finding_key": "groups"
+    },
+    {
+      "file": "fig3_speed_power_scatter.png",
+      "title": "Speed vs power",
+      "question": "How is programmed cruise speed associated with mean power draw?",
+      "finding_key": "correlation"
+    },
+    {
+      "file": "fig4_energy_per_km.png",
+      "title": "Energy per km vs speed (additional)",
+      "question": "At which cruise speed is the energy cost per distance lowest?",
+      "finding_key": "energy_per_km"
+    }
+  ],
+  "animations": [
+    {
+      "title": "Voltage and current reveal over flight time",
+      "explanation": "One representative flight per payload group at 8 m/s (flights 165, 226). Each frame adds the samples up to that elapsed time (s); voltage (V) and current (A) axes are fixed so the groups stay comparable.",
+      "warning": "ffmpeg not found on PATH; HTML animation fallback used.",
+      "file": "anim1_voltage_current.html",
+      "kind": "html"
+    },
+    {
+      "title": "Power distribution across programmed speeds",
+      "file": "anim2_power_by_speed.html",
+      "kind": "html",
+      "explanation": "Each frame is one programmed cruise speed (m/s) and shows the cruise-phase power distribution (W) of both payload groups. Histogram bins and axes are identical in every frame, so the shift of the distributions with speed is real."
+    }
+  ],
+  "timing_s": {
+    "1_load": 1.798,
+    "2_standardize": 0.181,
+    "3_filter": 0.026,
+    "4_clean": 0.028,
+    "5_analyze": 0.031,
+    "6_visualize": 22.771,
+    "8_export": 0.058,
+    "total": 24.891
+  },
+  "preview": [
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 51.7,
+      "battery_voltage": 21.4263,
+      "battery_current": 24.1018,
+      "power_w": 516.414,
+      "ground_speed_ms": 5.5704
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 51.9,
+      "battery_voltage": 21.6029,
+      "battery_current": 20.4599,
+      "power_w": 441.9931,
+      "ground_speed_ms": 5.9521
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 52.1,
+      "battery_voltage": 21.5127,
+      "battery_current": 23.1715,
+      "power_w": 498.4817,
+      "ground_speed_ms": 6.2851
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 52.2,
+      "battery_voltage": 21.4627,
+      "battery_current": 23.2828,
+      "power_w": 499.7106,
+      "ground_speed_ms": 6.4438
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 52.4,
+      "battery_voltage": 21.5628,
+      "battery_current": 23.0442,
+      "power_w": 496.8987,
+      "ground_speed_ms": 6.7004
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 52.5,
+      "battery_voltage": 21.4088,
+      "battery_current": 24.3245,
+      "power_w": 520.7582,
+      "ground_speed_ms": 6.8587
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 52.7,
+      "battery_voltage": 21.3687,
+      "battery_current": 24.8811,
+      "power_w": 531.678,
+      "ground_speed_ms": 6.8833
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 52.8,
+      "battery_voltage": 21.2886,
+      "battery_current": 25.3344,
+      "power_w": 539.3334,
+      "ground_speed_ms": 6.8607
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 53.0,
+      "battery_voltage": 21.1271,
+      "battery_current": 27.2587,
+      "power_w": 575.897,
+      "ground_speed_ms": 6.7283
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 53.1,
+      "battery_voltage": 21.3437,
+      "battery_current": 24.3881,
+      "power_w": 520.5323,
+      "ground_speed_ms": 6.5839
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 53.2,
+      "battery_voltage": 21.3925,
+      "battery_current": 24.1654,
+      "power_w": 516.9601,
+      "ground_speed_ms": 6.4049
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 53.4,
+      "battery_voltage": 21.1834,
+      "battery_current": 27.2825,
+      "power_w": 577.9381,
+      "ground_speed_ms": 5.9813
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 53.6,
+      "battery_voltage": 21.0507,
+      "battery_current": 27.6722,
+      "power_w": 582.5194,
+      "ground_speed_ms": 5.571
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 56.4,
+      "battery_voltage": 21.7281,
+      "battery_current": 20.6746,
+      "power_w": 449.2198,
+      "ground_speed_ms": 5.4144
+    },
+    {
+      "flight": 81,
+      "payload": 0.0,
+      "speed": 6.0,
+      "altitude": 75.0,
+      "elapsed_s": 56.6,
+      "battery_voltage": 21.9159,
+      "battery_current": 18.9491,
+      "power_w": 415.286,
+      "ground_speed_ms": 5.5634
+    }
+  ],
+  "source_signature": {
+    "raw_rows": 257896,
+    "filter": [
+      75.0,
+      [
+        0.0,
+        500.0
+      ],
+      0.9
+    ]
+  }
+}

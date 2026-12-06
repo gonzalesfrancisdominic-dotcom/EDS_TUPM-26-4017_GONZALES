@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Signed Out - {{ project.topic_id }}{% endblock %}
+{% block body_class %}auth auth-logout{% endblock %}
+{% block content %}
+<div class="auth-stage"><div class="sky-grid slow"></div>
+  <section class="auth-card card">
+    <div class="landing">{% include '_drone.html' %}</div>
+    <div class="pad" aria-hidden="true"></div>
+    <div class="gauge" aria-hidden="true"><span class="gauge-fill draining"></span></div>
+    <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27 l8 8 16-17"/></svg>
+    <h1>You have been signed out</h1>
+    <p class="muted">Your session has ended and the drone has landed safely.</p>
+    <p><a class="btn" href="{{ url_for('login') }}">Back to Sign In</a></p>
+  </section>
+</div>
+{% endblock %}

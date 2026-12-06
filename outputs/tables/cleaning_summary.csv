@@ -1,0 +1,10 @@
+stage,item,rows_after,flights_after
+3 Filter,Start (standardized data),257896,209
+3 Filter,F1 altitude = 75 m,61805,47
+3 Filter,"F2 payload in {0, 500} g",40933,31
+3 Filter,F3 cruise phase (ground speed >= 0.9 x programmed speed),10612,30
+4 Clean,rows_in,10612,
+4 Clean,rows_dropped_missing,0,
+4 Clean,duplicates_removed,0,
+4 Clean,invalid_values_removed,0,
+4 Clean,rows_out,10612,

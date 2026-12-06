@@ -1,0 +1,5 @@
+<form method="POST" action="{{ url_for('run_analysis') }}" class="runbar">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="btn">{{ 'Refresh results' if r else 'Run analysis' }}</button>
+  <small class="muted">Re-runs the full pipeline (load &rarr; filter &rarr; clean &rarr; analyze &rarr; visualize &rarr; export).</small>
+</form>

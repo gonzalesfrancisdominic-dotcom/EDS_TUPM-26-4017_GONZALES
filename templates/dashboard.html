@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Research Dashboard - {{ project.topic_id }}{% endblock %}
+{% block content %}
+<h1>Research dashboard</h1>
+{% include '_runbar.html' %}
+{% if not r %}
+<section class="card">
+  <h2>No results yet</h2>
+  <p>Place the dataset in <code>data/raw/</code> (see README.md), then press <strong>Run analysis</strong>.
+  No statistics or graphs are shown until they are computed from the real data.</p>
+</section>
+{% else %}
+<section class="cards">
+  <div class="stat"><span>Project</span><strong>{{ project.topic_id }}</strong></div>
+  <div class="stat"><span>Dataset source</span><strong>Rodrigues et al. 2021<br><small>DOI {{ r.dataset.doi }}</small></strong></div>
+  <div class="stat"><span>Selected subset</span><strong>{{ '%g'|format(r.filter.altitude_m) }} m altitude, payload {{ r.filter.payload_groups_g|map('int')|join(' / ') }} g, cruise phase</strong></div>
+  <div class="stat"><span>Observations analyzed</span><strong>{{ '{:,}'.format(r.final_rows) }}<br><small>{{ r.final_flights }} flights</small></strong></div>
+</section>
+<p class="note"><strong>{{ project.title }}</strong> &middot; last run (UTC) {{ r.generated_utc }}</p>
+
+<section class="card">
+  <h2>Data cleaning summary</h2>
+  {% set c = r.cleaning %}
+  <ul>
+    <li>Rows entering cleaning (after filter): <strong>{{ '{:,}'.format(c.rows_in) }}</strong></li>
+    <li>Missing values (rows dropped, not imputed): <strong>{{ c.rows_dropped_missing }}</strong></li>
+    <li>Duplicate records removed: <strong>{{ c.duplicates_removed }}</strong></li>
+    <li>Impossible sensor values removed: <strong>{{ c.invalid_values_removed }}</strong></li>
+    <li>Final row count: <strong>{{ '{:,}'.format(c.rows_out) }}</strong></li>
+  </ul>
+  <p><a href="{{ url_for('dataset') }}">See the data preview and filter log &rarr;</a></p>
+</section>
+
+<section class="card">
+  <h2>Statistical results</h2>
+  {% include '_stats_tables.html' %}
+</section>
+
+<section class="card">
+  <h2>Static graphs</h2>
+  {% for f in r.figures %}
+  <figure>
+    <figcaption><strong>{{ loop.index }}. {{ f.title }}</strong><br><em>Question: {{ f.question }}</em></figcaption>
+    <img src="{{ url_for('protected_output', kind='static', filename=f.file) }}" alt="{{ f.title }}">
+    <p class="finding"><strong>Finding:</strong> {{ r.analysis.findings[f.finding_key] }}</p>
+  </figure>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>Data animations</h2>
+  {% for a in r.animations %}
+  <figure>
+    <figcaption><strong>Animation {{ loop.index }}: {{ a.title }}</strong></figcaption>
+    {% if a.kind == 'mp4' %}
+      <video controls preload="metadata" width="720">
+        <source src="{{ url_for('protected_output', kind='animations', filename=a.file) }}" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+    {% else %}
+      <iframe src="{{ url_for('protected_output', kind='animations', filename=a.file) }}" title="{{ a.title }}" loading="lazy"></iframe>
+    {% endif %}
+    <p class="finding">{{ a.explanation }}</p>
+    {% if a.warning %}<p class="note">{{ a.warning }}</p>{% endif %}
+    <p class="note"><a href="{{ url_for('protected_output', kind='animations', filename=a.file) }}" download>Download this animation</a></p>
+  </figure>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>Processing time</h2>
+  <p class="note">{% for k, v in r.timing_s.items() %}{{ k }}: {{ v }} s{{ ' &middot; ' if not loop.last }}{% endfor %}
+  (measured on the machine that ran the analysis, for this dataset size).</p>
+</section>
+{% endif %}
+{% endblock %}

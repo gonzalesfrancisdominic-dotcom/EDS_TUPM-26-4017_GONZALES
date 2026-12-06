@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Dataset and Analysis - {{ project.topic_id }}{% endblock %}
+{% block content %}
+<h1>Dataset and analysis view</h1>
+{% include '_runbar.html' %}
+{% if not r %}
+<section class="card"><p>No results yet. Add the dataset to <code>data/raw/</code> and run the analysis.</p></section>
+{% else %}
+<section class="card">
+  <h2>Approved unique filter and retained subset</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Stage 3 condition</th><th>Rows retained</th><th>Flights retained</th></tr></thead><tbody>
+    {% for s in r.filter.log %}<tr><td>{{ s.condition }}</td><td>{{ '{:,}'.format(s.rows_after) }}</td><td>{{ s.flights_after }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  <p class="note">Comparison groups: payload {{ r.filter.payload_groups_g|map('int')|join(' g vs ') }} g.
+  Files read: {{ r.load.files_read }}; files skipped: {{ r.load.files_skipped|length }}; rows loaded: {{ '{:,}'.format(r.load.rows_loaded) }}; parameters.csv: {{ r.load.parameters_csv }}.</p>
+</section>
+
+<section class="card">
+  <h2>Cleaning summary</h2>
+  <ul>
+    <li>Rows entering Stage 4: {{ '{:,}'.format(r.cleaning.rows_in) }}</li>
+    <li>Missing voltage/current/time: {{ r.cleaning.rows_dropped_missing }} row(s) dropped</li>
+    <li>Exact duplicates removed: {{ r.cleaning.duplicates_removed }} (repeated timestamps with different values kept: {{ r.cleaning.repeated_timestamps_kept }})</li>
+    <li>Impossible values removed: {{ r.cleaning.invalid_values_removed }}</li>
+    <li>Final row count: <strong>{{ '{:,}'.format(r.cleaning.rows_out) }}</strong></li>
+    <li>Numeric conversion failures per column:
+      {% for k, v in r.standardize.conversion_failures.items() if v %}{{ k }} = {{ v }}; {% else %}none{% endfor %}</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Cleaned-data preview (first 15 rows)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>flight</th><th>payload (g)</th><th>speed (m/s)</th><th>altitude (m)</th><th>elapsed (s)</th><th>voltage (V)</th><th>current (A)</th><th>power (W)</th><th>ground speed (m/s)</th></tr></thead><tbody>
+    {% for row in r.preview %}<tr><td>{{ row.flight }}</td><td>{{ row.payload|fmt(0) }}</td><td>{{ row.speed|fmt(0) }}</td><td>{{ row.altitude|fmt(0) }}</td><td>{{ row.elapsed_s|fmt(2) }}</td><td>{{ row.battery_voltage|fmt(3) }}</td><td>{{ row.battery_current|fmt(3) }}</td><td>{{ row.power_w|fmt(1) }}</td><td>{{ row.ground_speed_ms|fmt(2) }}</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Numerical results</h2>
+  {% include '_stats_tables.html' %}
+  <h3>Exported tables</h3>
+  <ul>
+    {% for f in ['flight_summary.csv', 'descriptive_statistics.csv', 'correlations.csv', 'cleaning_summary.csv', 'results.json'] %}
+    <li><a href="{{ url_for('protected_output', kind='tables', filename=f) }}" download>{{ f }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<section class="card"><h1>{{ message or 'Page not found' }}</h1>
+<p class="muted">The page you requested does not exist or is not available.</p>
+<p><a class="btn" href="{{ url_for('home') }}">Home</a></p></section>
+{% endblock %}
